@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sprintifer">
+<meta name="theme-color" content="#05080f">
+<title>Sprintifer — Prépa X</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080f;--s1:#0b1220;--s2:#101927;--s3:#17243a;
+  --bd:rgba(99,139,200,.11);--bd2:rgba(99,139,200,.22);
+  --txt:#dce6f0;--txt2:#7a96b8;--txt3:#3d5470;
+  --blue:#4f8ef7;--blue2:#7aaeff;
+  --gold:#c4a35a;--gold2:#ddc07a;
+  --sprint:#4f8ef7;--sprint-bg:rgba(79,142,247,.10);
+  --endur:#38bdf8;--endur-bg:rgba(56,189,248,.10);
+  --mixte:#818cf8;--mixte-bg:rgba(129,140,248,.10);
+  --compet:#c4a35a;--compet-bg:rgba(196,163,90,.10);
+  --swim:#34d399;--swim-bg:rgba(52,211,153,.10);
+  --safe-t:env(safe-area-inset-top,44px);
+  --safe-b:env(safe-area-inset-bottom,20px);
+  --r:13px;--r2:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased;}
+button{border:none;background:none;cursor:pointer;font-family:'Barlow',sans-serif;color:inherit;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(79,142,247,.05) 1px,transparent 1px);background-size:28px 28px;}
+.shell{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;max-width:430px;margin:0 auto;}
+.hdr{flex-shrink:0;padding:calc(var(--safe-t) + 4px) 18px 10px;background:rgba(5,8,15,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-end;}
+.brand-name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;letter-spacing:.06em;color:var(--txt);line-height:1;}
+.brand-name span{color:var(--blue2);}
+.brand-sub{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;margin-top:2px;}
+.hdr-week{font-family:'DM Mono',monospace;font-size:13px;color:var(--blue2);line-height:1;text-align:right;}
+.hdr-week-lbl{font-size:9px;color:var(--txt3);margin-top:2px;letter-spacing:.05em;}
+.nav{flex-shrink:0;display:flex;background:var(--s1);border-bottom:1px solid var(--bd);overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nav-btn{flex:1;min-width:58px;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--txt3);border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap;}
+.nav-btn .ico{font-size:15px;line-height:1;}
+.nav-btn.on{color:var(--blue2);border-bottom-color:var(--blue);}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;}
+.scroll::-webkit-scrollbar{display:none;}
+.pg{display:none;padding:16px 16px calc(var(--safe-b)+24px);}
+.pg.on{display:block;animation:fadeUp .2s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);margin-bottom:8px;margin-top:2px;display:flex;align-items:center;gap:8px;}
+.lbl::after{content:'';flex:1;height:1px;background:var(--bd);}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:12px;}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;border-radius:20px;border:1px solid;}
+.b-sprint{color:var(--sprint);border-color:rgba(79,142,247,.35);background:var(--sprint-bg);}
+.b-endur{color:var(--endur);border-color:rgba(56,189,248,.35);background:var(--endur-bg);}
+.b-mixte{color:var(--mixte);border-color:rgba(129,140,248,.35);background:var(--mixte-bg);}
+.b-compet{color:var(--gold);border-color:rgba(196,163,90,.35);background:var(--compet-bg);}
+.b-swim{color:var(--swim);border-color:rgba(52,211,153,.35);background:var(--swim-bg);}
+.pill{border-left:2px solid;border-radius:0 var(--r2) var(--r2) 0;background:var(--s2);padding:10px 12px;margin-bottom:8px;}
+.pill.sprint{border-color:var(--sprint);}
+.pill.endur{border-color:var(--endur);}
+.pill.mixte{border-color:var(--mixte);}
+.pill.compet{border-color:var(--compet);}
+.pill.swim{border-color:var(--swim);}
+.pill-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.pill-ttl{font-size:12px;font-weight:600;}
+.pill.sprint .pill-ttl{color:var(--blue2);}
+.pill.endur .pill-ttl{color:var(--endur);}
+.pill.mixte .pill-ttl{color:var(--mixte);}
+.pill.compet .pill-ttl{color:var(--gold2);}
+.pill.swim .pill-ttl{color:var(--swim);}
+.pill-day{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3);}
+.pill-items{list-style:none;}
+.pill-items li{font-size:11px;color:var(--txt2);padding:1.5px 0;display:flex;align-items:flex-start;gap:6px;line-height:1.4;}
+.pill-items li::before{content:'›';color:var(--txt3);flex-shrink:0;}
+.x-banner{background:linear-gradient(110deg,var(--s1) 0%,#0e1c30 100%);border:1px solid rgba(196,163,90,.2);border-radius:var(--r);padding:13px 15px;margin-bottom:12px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;}
+.x-banner::after{content:'POLYTECHNIQUE';position:absolute;right:-10px;bottom:-8px;font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:700;color:rgba(196,163,90,.05);letter-spacing:.1em;pointer-events:none;}
+.x-em{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold);line-height:1;flex-shrink:0;}
+.x-ttl{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--gold2);}
+.x-sub{font-size:11px;color:var(--txt3);margin-top:2px;}
+.x-days{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--gold);line-height:1;}
+.x-days-lbl{font-size:9px;color:var(--txt3);margin-top:1px;letter-spacing:.06em;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:12px;overflow:hidden;}
+.stat-box{padding:12px 8px;text-align:center;position:relative;}
+.stat-box+.stat-box::before{content:'';position:absolute;left:0;top:15%;bottom:15%;width:1px;background:var(--bd);}
+.stat-v{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--blue2);line-height:1;}
+.stat-l{font-size:10px;color:var(--txt3);margin-top:3px;letter-spacing:.04em;}
+.week-switch{display:flex;gap:6px;margin-bottom:10px;}
+.wsw-btn{flex:1;padding:8px 6px;border-radius:var(--r2);border:1px solid var(--bd);background:var(--s1);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);transition:all .2s;}
+.wsw-btn.on{border-color:var(--blue);color:var(--blue2);background:rgba(79,142,247,.08);}
+.sess-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;position:relative;overflow:hidden;transition:transform .15s;}
+.sess-card:active{transform:scale(.99);}
+.sess-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;}
+.sess-card.sprint::before{background:var(--sprint);}
+.sess-card.endur::before{background:var(--endur);}
+.sess-card.mixte::before{background:var(--mixte);}
+.sess-card.compet::before{background:var(--compet);}
+.sess-card.swim::before{background:var(--swim);}
+.sess-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;}
+.sess-name{font-size:13px;font-weight:600;flex:1;}
+.sess-dt{font-family:'DM Mono',monospace;font-size:10px;color:var(--txt3);text-align:right;flex-shrink:0;}
+.sess-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.sess-m{font-size:11px;color:var(--txt2);}
+.sess-exo{font-size:11px;color:var(--txt3);margin-top:5px;font-style:italic;line-height:1.4;}
+.sess-note{font-size:11px;color:var(--txt3);margin-top:6px;padding-top:6px;border-top:1px solid var(--bd);line-height:1.4;}
+.effort-pips{display:flex;gap:3px;margin-top:7px;}
+.pip{flex:1;height:3px;border-radius:2px;background:var(--s3);}
+.empty{text-align:center;padding:36px 20px;color:var(--txt3);}
+.empty-ico{font-size:32px;margin-bottom:10px;opacity:.4;}
+.empty-t{font-size:13px;line-height:1.7;}
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px;}
+.type-btn{padding:12px 8px;border-radius:var(--r2);border:1px solid var(--bd);background:var(--s1);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.type-btn .t-ico{font-size:18px;}
+.type-btn.on-sprint{border-color:var(--sprint);color:var(--blue2);background:var(--sprint-bg);}
+.type-btn.on-endur{border-color:var(--endur);color:var(--endur);background:var(--endur-bg);}
+.type-btn.on-mixte{border-color:var(--mixte);color:var(--mixte);background:var(--mixte-bg);}
+.type-btn.on-compet{border-color:var(--compet);color:var(--gold2);background:var(--compet-bg);}
+.type-btn.on-swim{border-color:var(--swim);color:var(--swim);background:var(--swim-bg);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px;}
+.fg{margin-bottom:9px;}
+label{display:block;font-size:10px;color:var(--txt3);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase;}
+input,select,textarea{width:100%;padding:10px 12px;background:var(--s2);border:1px solid var(--bd);color:var(--txt);border-radius:var(--r2);font-family:'Barlow',sans-serif;font-size:13px;appearance:none;-webkit-appearance:none;transition:border-color .2s;}
+input::placeholder{color:var(--txt3);}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);}
+select option{background:#0b1220;}
+textarea{resize:none;height:68px;line-height:1.5;}
+.inp-sm{padding:8px 10px;font-size:12px;}
+.effort-row{display:flex;gap:4px;}
+.eff-btn{flex:1;padding:8px 2px;border:1px solid var(--bd);background:var(--s2);font-family:'DM Mono',monospace;font-size:11px;border-radius:6px;text-align:center;color:var(--txt3);transition:all .2s;}
+.eff-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500;}
+.exo-list{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
+.exo-row{display:grid;grid-template-columns:1fr 52px 62px 30px;gap:5px;align-items:center;}
+.exo-row input{margin:0;padding:8px 9px;font-size:12px;}
+.exo-del{background:var(--s3);border:1px solid var(--bd);color:var(--txt3);border-radius:6px;padding:8px 0;font-size:12px;text-align:center;cursor:pointer;}
+.add-exo{width:100%;padding:9px;background:transparent;border:1px dashed var(--bd2);color:var(--txt3);border-radius:var(--r2);font-size:12px;transition:all .2s;}
+.submit-btn{width:100%;padding:15px;background:var(--blue);color:#fff;border-radius:var(--r);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:opacity .15s,transform .12s;margin-top:8px;}
+.submit-btn:active{opacity:.85;transform:scale(.99);}
+.disc-switch{display:flex;gap:6px;margin-bottom:14px;}
+.disc-btn{flex:1;padding:9px 4px;border-radius:var(--r2);border:1px solid var(--bd);background:var(--s1);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.disc-btn .d-ico{font-size:16px;}
+.disc-btn.on-run{border-color:var(--blue);color:var(--blue2);background:var(--sprint-bg);}
+.disc-btn.on-swim{border-color:var(--swim);color:var(--swim);background:var(--swim-bg);}
+.disc-btn.on-all{border-color:var(--gold);color:var(--gold2);background:var(--compet-bg);}
+.roadmap{display:flex;flex-direction:column;}
+.road-step{display:flex;gap:12px;position:relative;}
+.road-step:not(:last-child) .road-line{position:absolute;left:15px;top:32px;bottom:0;width:1px;background:var(--bd);}
+.road-l{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.road-dot{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--s1);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;color:var(--txt3);z-index:1;flex-shrink:0;transition:all .3s;}
+.road-step.cur .road-dot{border-color:var(--blue);color:var(--blue2);background:rgba(79,142,247,.15);box-shadow:0 0 14px rgba(79,142,247,.18);}
+.road-step.done .road-dot{border-color:rgba(79,142,247,.35);color:var(--blue);background:rgba(79,142,247,.07);}
+.road-step.future .road-dot{opacity:.35;}
+.road-r{flex:1;padding:0 0 20px;}
+.road-hd{display:flex;justify-content:space-between;align-items:flex-start;padding-top:5px;margin-bottom:4px;}
+.road-name{font-size:13px;font-weight:700;}
+.road-step.future .road-name{color:var(--txt3);}
+.road-wk{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3);background:var(--s2);padding:2px 7px;border-radius:20px;white-space:nowrap;}
+.road-step.cur .road-wk{color:var(--blue2);background:rgba(79,142,247,.12);}
+.road-desc{font-size:11px;color:var(--txt3);line-height:1.5;margin-bottom:6px;}
+.road-step.cur .road-desc{color:var(--txt2);}
+.road-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.road-tag{font-size:9px;padding:1px 7px;border-radius:20px;border:1px solid;font-weight:600;letter-spacing:.04em;}
+.cal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.cal-nav{background:var(--s2);border:1px solid var(--bd);color:var(--txt);padding:7px 15px;border-radius:var(--r2);font-size:15px;cursor:pointer;}
+.cal-month-ttl{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;}
+.cal-wrap{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:12px;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-dh{text-align:center;font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3);padding:4px 0;letter-spacing:.06em;}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;cursor:pointer;transition:all .15s;}
+.cal-day-n{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3);}
+.cal-day.sprint-d{background:var(--sprint-bg);}
+.cal-day.sprint-d .cal-day-n{color:var(--blue2);font-weight:500;}
+.cal-day.endur-d{background:var(--endur-bg);}
+.cal-day.endur-d .cal-day-n{color:var(--endur);font-weight:500;}
+.cal-day.mixte-d{background:var(--mixte-bg);}
+.cal-day.mixte-d .cal-day-n{color:var(--mixte);font-weight:500;}
+.cal-day.compet-d{background:var(--compet-bg);}
+.cal-day.compet-d .cal-day-n{color:var(--gold);font-weight:500;}
+.cal-day.swim-d{background:var(--swim-bg);}
+.cal-day.swim-d .cal-day-n{color:var(--swim);font-weight:500;}
+.cal-day.today{outline:1px solid var(--blue);outline-offset:-1px;}
+.cal-day.other .cal-day-n{opacity:.2;}
+.cal-dots{display:flex;gap:2px;margin-top:2px;}
+.cal-dot{width:4px;height:4px;border-radius:50%;}
+.cal-leg{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
+.cal-leg-i{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--txt3);}
+.cal-leg-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0;}
+.cal-detail{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:12px;display:none;}
+.cal-detail.on{display:block;}
+.cal-det-date{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;margin-bottom:10px;}
+.bar-chart{display:flex;align-items:flex-end;gap:4px;height:80px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end;}
+.bar{width:100%;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--blue2) 0%,var(--blue) 100%);min-height:3px;}
+.bar.swim-bar{background:linear-gradient(180deg,#6ee7b7 0%,var(--swim) 100%);}
+.bar-lbl{font-family:'DM Mono',monospace;font-size:8px;color:var(--txt3);}
+.distrib-g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;}
+.dist-item{padding:11px 8px;border-radius:var(--r2);border:1px solid var(--bd);background:var(--s1);text-align:center;}
+.dist-v{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;}
+.dist-l{font-size:10px;color:var(--txt3);margin-top:2px;}
+.pr-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);}
+.pr-row:last-child{border-bottom:none;}
+.pr-name{font-size:13px;}
+.pr-inp{background:var(--s2);border:1px solid var(--bd);color:var(--blue2);padding:6px 10px;border-radius:6px;font-family:'DM Mono',monospace;font-size:13px;width:105px;text-align:center;}
+.notif-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:10px;}
+.notif-bar{width:2px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.notif-body{flex:1;}
+.notif-ttl{font-size:13px;font-weight:600;}
+.notif-sub{font-size:11px;color:var(--txt3);margin-top:3px;line-height:1.4;}
+.notif-time{font-family:'DM Mono',monospace;font-size:10px;color:var(--txt3);margin-top:4px;}
+.toggle{position:relative;width:40px;height:23px;flex-shrink:0;}
+.toggle input{opacity:0;width:0;height:0;}
+.tog-sl{position:absolute;inset:0;background:var(--s3);border-radius:12px;border:1px solid var(--bd2);cursor:pointer;transition:background .2s;}
+.tog-sl::after{content:'';position:absolute;width:17px;height:17px;border-radius:50%;background:var(--txt3);top:2px;left:2px;transition:all .2s;}
+.toggle input:checked+.tog-sl{background:var(--blue);border-color:var(--blue);}
+.toggle input:checked+.tog-sl::after{transform:translateX(17px);background:#fff;}
+.toast{position:fixed;bottom:calc(var(--safe-b)+22px);left:50%;transform:translateX(-50%) translateY(70px);background:var(--blue);color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;font-weight:600;z-index:9999;transition:transform .3s cubic-bezier(.175,.885,.32,1.275);white-space:nowrap;pointer-events:none;}
+.toast.on{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hdr">
+    <div>
+      <div class="brand-name">SPRINT<span>IFER</span></div>
+      <div class="brand-sub">Concours Polytechnique · X</div>
+    </div>
+    <div>
+      <div class="hdr-week" id="hdr-week">S1/18</div>
+      <div class="hdr-week-lbl">programme</div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn on" onclick="goPage('home',this)"><span class="ico">⊞</span>Accueil</button>
+    <button class="nav-btn" onclick="goPage('add',this)"><span class="ico">＋</span>Séance</button>
+    <button class="nav-btn" onclick="goPage('prog',this)"><span class="ico">◈</span>Programme</button>
+    <button class="nav-btn" onclick="goPage('cal',this)"><span class="ico">◻</span>Calendrier</button>
+    <button class="nav-btn" onclick="goPage('stats',this)"><span class="ico">◇</span>Stats</button>
+    <button class="nav-btn" onclick="goPage('set',this)"><span class="ico">⚙</span>Réglages</button>
+  </div>
+  <div class="scroll">
+
+    <!-- HOME -->
+    <div class="pg on" id="pg-home">
+      <div class="x-banner">
+        <div class="x-em">𝕏</div>
+        <div style="flex:1">
+          <div class="x-ttl">Concours Polytechnique</div>
+          <div class="x-sub">100m · 1000m · 50m Nage libre</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div class="x-days" id="x-days">—</div>
+          <div class="x-days-lbl">jours</div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-v" id="s-week">0</div><div class="stat-l">cette sem.</div></div>
+        <div class="stat-box"><div class="stat-v" id="s-time">0h</div><div class="stat-l">volume sem.</div></div>
+        <div class="stat-box"><div class="stat-v" id="s-total">0</div><div class="stat-l">total</div></div>
+      </div>
+      <div class="week-switch" id="home-wsw"></div>
+      <div id="home-prog"></div>
+      <div class="lbl" style="margin-top:4px">Dernières séances</div>
+      <div id="home-recent"></div>
+    </div>
+
+    <!-- ADD -->
+    <div class="pg" id="pg-add">
+      <div class="lbl">Type de séance</div>
+      <div class="type-grid">
+        <button class="type-btn" onclick="pickType('sprint',this)"><span class="t-ico">⚡</span>Vitesse Sprint</button>
+        <button class="type-btn" onclick="pickType('endur',this)"><span class="t-ico">🫁</span>Endurance Course</button>
+        <button class="type-btn" onclick="pickType('mixte',this)"><span class="t-ico">💪</span>Puissance Mixte</button>
+        <button class="type-btn" onclick="pickType('compet',this)"><span class="t-ico">🏅</span>Simulation X</button>
+        <button class="type-btn" style="grid-column:span 2" onclick="pickType('swim',this)"><span class="t-ico">🏊</span>Natation — 50m Nage libre</button>
+      </div>
+      <div class="lbl">Informations</div>
+      <div class="fg"><label>Titre</label><input id="f-title" type="text" placeholder="Ex : Sprints 30m + gammes ABC"/></div>
+      <div class="frow">
+        <div><label>Date</label><input id="f-date" type="date"/></div>
+        <div><label>Heure</label><input id="f-heure" type="time"/></div>
+      </div>
+      <div class="frow">
+        <div><label>Durée (min)</label><input id="f-duree" type="number" placeholder="60"/></div>
+        <div><label>Lieu</label><input id="f-lieu" type="text" placeholder="Piste, piscine…"/></div>
+      </div>
+      <div class="fg">
+        <label>Conditions</label>
+        <select id="f-meteo">
+          <option value="">— Conditions —</option>
+          <option>☀️ Ensoleillé</option><option>⛅ Nuageux</option>
+          <option>🌧 Pluie</option><option>🌬 Vent fort</option>
+          <option>🥵 Chaleur</option><option>🥶 Grand froid</option>
+          <option>🏊 Piscine intérieure</option><option>🌊 Piscine extérieure</option>
+        </select>
+      </div>
+      <div class="lbl">Exercices</div>
+      <div class="exo-list" id="exo-list"></div>
+      <button class="add-exo" onclick="addExoRow()">+ Ajouter un exercice</button>
+      <div class="lbl" style="margin-top:12px">Ressenti</div>
+      <div class="fg"><label>Effort perçu (1–10)</label><div class="effort-row" id="eff-row"></div></div>
+      <div class="frow">
+        <div><label>FC max (bpm)</label><input id="f-fc" type="number" placeholder="178"/></div>
+        <div><label>Distance (m)</label><input id="f-dist" type="number" placeholder="500"/></div>
+      </div>
+      <div class="fg"><label>Notes libres</label><textarea id="f-notes" placeholder="Ressentis, points à travailler…"></textarea></div>
+      <button class="submit-btn" onclick="submitSession()">Enregistrer la séance</button>
+    </div>
+
+    <!-- PROGRAMME -->
+    <div class="pg" id="pg-prog">
+      <div class="disc-switch">
+        <button class="disc-btn on-run" id="disc-run" onclick="switchDisc('run')"><span class="d-ico">🏃</span>Course</button>
+        <button class="disc-btn" id="disc-swim" onclick="switchDisc('swim')"><span class="d-ico">🏊</span>Natation</button>
+        <button class="disc-btn" id="disc-all" onclick="switchDisc('all')"><span class="d-ico">📅</span>Planning</button>
+      </div>
+      <div id="prog-body"></div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="pg" id="pg-cal">
+      <div class="cal-hdr">
+        <button class="cal-nav" onclick="calShift(-1)">&#8249;</button>
+        <div class="cal-month-ttl" id="cal-ttl"></div>
+        <button class="cal-nav" onclick="calShift(1)">&#8250;</button>
+      </div>
+      <div class="cal-wrap">
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-leg">
+          <div class="cal-leg-i"><div class="cal-leg-dot" style="background:var(--sprint)"></div>Sprint</div>
+          <div class="cal-leg-i"><div class="cal-leg-dot" style="background:var(--endur)"></div>Endurance</div>
+          <div class="cal-leg-i"><div class="cal-leg-dot" style="background:var(--mixte)"></div>Puissance</div>
+          <div class="cal-leg-i"><div class="cal-leg-dot" style="background:var(--compet)"></div>Simulation</div>
+          <div class="cal-leg-i"><div class="cal-leg-dot" style="background:var(--swim)"></div>Natation</div>
+        </div>
+      </div>
+      <div class="cal-detail" id="cal-detail">
+        <div class="cal-det-date" id="cal-det-date"></div>
+        <div id="cal-det-sess"></div>
+      </div>
+      <div class="lbl">Séances du mois</div>
+      <div id="cal-month-list"></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="pg" id="pg-stats">
+      <div class="card">
+        <div class="lbl" style="margin:0 0 10px">Volume hebdomadaire (min)</div>
+        <div class="bar-chart" id="bar-chart"></div>
+      </div>
+      <div class="lbl">Répartition</div>
+      <div class="distrib-g" id="distrib-g"></div>
+      <div class="card">
+        <div class="lbl" style="margin:0 0 10px">Records personnels</div>
+        <div class="pr-row"><div class="pr-name">100 mètres</div><input class="pr-inp" id="pr-100" placeholder="-- s" onchange="savePR('100',this.value)"/></div>
+        <div class="pr-row"><div class="pr-name">1 000 mètres</div><input class="pr-inp" id="pr-1000" placeholder="--:--" onchange="savePR('1000',this.value)"/></div>
+        <div class="pr-row"><div class="pr-name">50m nage libre</div><input class="pr-inp" id="pr-50" placeholder="-- s" onchange="savePR('50',this.value)"/></div>
+        <div class="pr-row"><div class="pr-name">FC repos</div><input class="pr-inp" id="pr-fc-val" placeholder="-- bpm" onchange="savePR('fc',this.value)"/></div>
+      </div>
+    </div>
+
+    <!-- RÉGLAGES -->
+    <div class="pg" id="pg-set">
+      <div class="lbl">Dates clés</div>
+      <div class="card">
+        <div class="fg"><label>Début du programme</label><input type="date" id="set-start" onchange="saveStartDate(this.value)"/></div>
+        <div class="fg" style="margin:0"><label>Date des épreuves (Concours X)</label><input type="date" id="set-xdate" onchange="saveXDate(this.value)"/></div>
+      </div>
+      <div class="lbl">Rappels</div>
+      <div id="notif-list"></div>
+      <div class="lbl" style="margin-top:12px">Données</div>
+      <div class="card">
+        <button onclick="exportData()" style="width:100%;padding:11px;background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2);color:var(--txt2);font-size:13px;text-align:left;">📤 Exporter mes données (JSON)</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast-el"></div>
+
+<script>
+var RUN_PHASES=[{id:1,rom:'I',name:'Fondations a\xe9robie & Technique sprint',weeks:[1,6],desc:'Construction du moteur a\xe9robie, apprentissage des gammes de sprint, gainage. Aucune intensit\xe9 maximale \u2014 qualit\xe9 technique avant tout.',tags:[{l:'Gammes ABC',c:'sprint'},{l:'A\xe9robie de base',c:'endur'},{l:'Gainage',c:'mixte'}],seances:[{type:'sprint',title:'S\xe9ance A \u2014 Vitesse & Technique',day:'Lundi',items:['\xc9chauffement 20 min : mont\xe9es de genoux, talons-fesses, gammes ABC, foul\xe9es bondissantes','6 \xd7 30m acc\xe9l\xe9ration progressive (80\u219290%) \u2014 r\xe9cup 3 min march\xe9e','4 \xd7 20m d\xe9part arr\xeat\xe9 \u2014 focus pouss\xe9e initiale et inclinaison avant','Gainage dynamique 15 min : planche, gainage lat\xe9ral, pont fessier']},{type:'endur',title:'S\xe9ance B \u2014 Endurance fondamentale',day:'Jeudi',items:['Footing continu 30\u201335 min \xe0 allure conversation (65\u201370% FCmax)','5 \xd7 200m allure 1000m cible \u2014 r\xe9cup 90 sec trot\xe9e douce','Retour au calme 15 min : \xe9tirements actifs, respiration abdominale']}]},{id:2,rom:'II',name:'D\xe9veloppement puissance & Volume',weeks:[7,12],desc:'Intensification progressive. C\xf4tes, plyo, r\xe9p\xe9titions longues. Les deux fili\xe8res d\xe9velopp\xe9es simultan\xe9ment avec charge contr\xf4l\xe9e.',tags:[{l:'C\xf4tes & plyo',c:'mixte'},{l:'VMA 200m',c:'endur'},{l:'R\xe9p\xe9t. 80m',c:'sprint'}],seances:[{type:'mixte',title:'S\xe9ance A \u2014 Puissance & Sprint',day:'Lundi',items:['\xc9chauffement complet 20 min + 3 \xd7 50m rel\xe2ch\xe9s','6 \xd7 40m en c\xf4te l\xe9g\xe8re (5%) \u2014 r\xe9cup 4 min, focus pouss\xe9e horizontale','4 \xd7 60m plat \xe0 95% \u2014 r\xe9cup 5 min, chronom\xe9trage','4 \xd7 80m r\xe9sistance (lastique ou partenaire) \u2014 r\xe9cup 5 min','Plyo 15 min : sauts corde, bonds altern\xe9s, sauts longueur']},{type:'endur',title:'S\xe9ance B \u2014 Sp\xe9cifique 1000m',day:'Jeudi',items:['Footing progressif 20 min (5 derni\xe8res \xe0 80% FCmax)','8 \xd7 200m VMA \u2014 r\xe9cup 60 sec trot\xe9e. M\xeame chrono sur chaque r\xe9p\xe9tition','1 \xd7 600m \xe0 90% \u2014 semaines 11\u201312 uniquement','R\xe9cup active 10 min + \xe9tirements mollets / quadriceps']}]},{id:3,rom:'III',name:'Aff\xfbtage & Simulation comp\xe9tition',weeks:[13,18],desc:'Qualit\xe9 maximale, volume r\xe9duit. Simulations r\xe9elles, d\xe9parts travaill\xe9s, gestion mentale. Semaines 17\u201318 d\xe9di\xe9es \xe0 l\'aff\xfbtage.',tags:[{l:'Sprint maximal',c:'sprint'},{l:'Simulation 1000m',c:'compet'},{l:'Aff\xfbtage S17\u201318',c:'compet'}],seances:[{type:'compet',title:'S\xe9ance A \u2014 Sprint maximal',day:'Lundi',items:['\xc9chauffement long 25 min + gammes, acc\xe9l\xe9rations, r\xe9activit\xe9','8 \xd7 d\xe9part arr\xeat\xe9 20m \u2014 explosivit\xe9 initiale, focus r\xe9action','2 \xd7 100m intensit\xe9 maximale \u2014 r\xe9cup compl\xe8te 8\u201310 min, chronom\xe9trage','3 \xd7 50m sprint rel\xe2ch\xe9 \u2014 courir vite sans crispation','S17\u201318 : volume \xf72, intensit\xe9 maintenue. Priorit\xe9 sommeil et nutrition']},{type:'compet',title:'S\xe9ance B \u2014 Simulation 1000m',day:'Jeudi',items:['Footing activation 15 min + gammes l\xe9g\xe8res','2 \xd7 500m \xe0 allure objectif 1000m \u2014 r\xe9cup 5 min entre les deux','1 \xd7 1000m intensit\xe9 comp\xe9tition (semaine 16 uniquement)','Visualisation : gestion du d\xe9part, du 400m interm\xe9diaire, du dernier 200m']}]}];
+
+var SWIM_PHASES=[{id:1,rom:'I',name:'Initiation technique & Aisance aquatique',weeks:[1,6],desc:'Retrouver le confort en eau, corriger la position du corps et la respiration bilat\xe9rale. La qualit\xe9 prime \u2014 z\xe9ro effort maximal.',tags:[{l:'Technique crawl',c:'swim'},{l:'Respiration bilat.',c:'swim'},{l:'\xc9quilibre corps',c:'swim'}],seances:[{type:'swim',title:'Natation \u2014 Technique & Aisance',day:'Mercredi ou week-end',items:['\xc9chauffement 6 \xd7 25m crawl rel\xe2ch\xe9 \u2014 focus glisse et position horizontale','\xc9ducatifs : 4 \xd7 25m catch-up (bras altern\xe9s lents), respiration tous les 3 temps','4 \xd7 25m pull-buoy entre les jambes \u2014 propulsion bras uniquement','4 \xd7 25m battements de jambes avec planche \u2014 position horizontale','6 \xd7 25m crawl complet \xe0 70% \u2014 appliquer les corrections. R\xe9cup 30 sec','Retour au calme : 2 \xd7 50m dos crawl\xe9 lent']}]},{id:2,rom:'II',name:'D\xe9veloppement vitesse & R\xe9sistance',weeks:[7,12],desc:'Mont\xe9e en intensit\xe9 progressive. Travail des virages, allongement des s\xe9ries, premi\xe8res simulations 50m.',tags:[{l:'Virages & coul\xe9es',c:'swim'},{l:'S\xe9ries 50m',c:'swim'},{l:'Ana\xe9robie alact.',c:'swim'}],seances:[{type:'swim',title:'Natation \u2014 Puissance & Vitesse',day:'Mercredi ou week-end',items:['\xc9chauffement 200m progressif (50m dos / 50m crawl / 50m pull / 50m crawl)','\xc9ducatifs virages : 4 \xd7 25m avec virage + coul\xe9e maximale','6 \xd7 50m crawl \xe0 80% \u2014 r\xe9cup 60 sec, focus r\xe9gularit\xe9 et fr\xe9quence de nage','4 \xd7 25m \xe0 90\u201395% \u2014 d\xe9part plongeon si possible, r\xe9cup compl\xe8te 3 min','3 \xd7 50m \xe0 allure cible comp\xe9tition \u2014 r\xe9cup 4 min, chrono syst\xe9matique','R\xe9cup\xe9ration : 100m crawl lent']}]},{id:3,rom:'III',name:'Aff\xfbtage & Simulation 50m',weeks:[13,18],desc:'Vitesse maximale sur courtes distances. D\xe9parts et virages en conditions r\xe9elles. Volume r\xe9duit, intensit\xe9 maximale.',tags:[{l:'D\xe9parts plongeon',c:'swim'},{l:'Simulation 50m',c:'compet'},{l:'Aff\xfbtage S17\u201318',c:'compet'}],seances:[{type:'swim',title:'Natation \u2014 Simulation 50m',day:'Mercredi ou week-end',items:['\xc9chauffement 200m + \xe9ducatifs 4 \xd7 25m technique','6 \xd7 15m d\xe9part plongeon maximal \u2014 r\xe9cup compl\xe8te 4 min','4 \xd7 25m \xe0 100% \u2014 r\xe9cup 5 min, chronom\xe9trage syst\xe9matique','2 \xd7 50m simulation comp\xe9tition \u2014 d\xe9part + virage + arriv\xe9e, r\xe9cup 10 min','S17\u201318 : 1 s\xe9ance l\xe9g\xe8re/semaine \u2014 4 \xd7 25m technique + 2 \xd7 50m rel\xe2ch\xe9s']}]}];
+
+var NOTIFS=[{id:'lun',day:'Lundi',time:'07:00',title:'Course \u2014 S\xe9ance A',sub:'Sprint & technique \xb7 Gammes + efforts',type:'sprint'},{id:'mer',day:'Mercredi',time:'17:30',title:'Natation \u2014 Piscine',sub:'Technique + vitesse 50m',type:'swim'},{id:'jeu',day:'Jeudi',time:'07:00',title:'Course \u2014 S\xe9ance B',sub:'Endurance & fractionn\xe9',type:'endur'},{id:'veil',day:'Dimanche',time:'20:00',title:'Rappel demain : S\xe9ance A',sub:'Pr\xe9pare ton \xe9quipement',type:'sprint'},{id:'bilan',day:'Dimanche',time:'18:00',title:'Bilan hebdomadaire',sub:'Enregistre tes s\xe9ances de la semaine',type:'swim'}];
+
+var appSessions=JSON.parse(localStorage.getItem('sprif-sess')||'[]');
+var currentType='';
+var currentEffort=0;
+var calViewDate=new Date();
+var discMode='run';
+var weekMode='A';
+
+function getStartDate(){var s=localStorage.getItem('sprif-start');return s?new Date(s):new Date();}
+function getXDate(){var s=localStorage.getItem('sprif-xdate');return s?new Date(s):null;}
+function saveStartDate(v){localStorage.setItem('sprif-start',v);renderHome();showToast('Date d\xe9but enregistr\xe9e');}
+function saveXDate(v){localStorage.setItem('sprif-xdate',v);renderHome();showToast('Date \xe9preuve enregistr\xe9e');}
+function getCurrentWeek(){var start=getStartDate();var now=new Date();now.setHours(0,0,0,0);var diff=Math.floor((now-start)/(7*86400000));return Math.min(Math.max(diff+1,1),18);}
+function getRunPhase(w){for(var i=0;i<RUN_PHASES.length;i++){if(w>=RUN_PHASES[i].weeks[0]&&w<=RUN_PHASES[i].weeks[1])return RUN_PHASES[i];}return RUN_PHASES[0];}
+function getSwimPhase(w){for(var i=0;i<SWIM_PHASES.length;i++){if(w>=SWIM_PHASES[i].weeks[0]&&w<=SWIM_PHASES[i].weeks[1])return SWIM_PHASES[i];}return SWIM_PHASES[0];}
+function fmtMins(m){if(!m||m===0)return'0min';return m>=60?Math.floor(m/60)+'h'+(m%60?m%60+'m':''):m+'min';}
+function fmtDate(ds){return new Date(ds+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});}
+function typeColor(t){var m={sprint:'--sprint',endur:'--endur',mixte:'--mixte',compet:'--compet',swim:'--swim'};return m[t]||'--blue';}
+function typeName(t){var m={sprint:'Vitesse',endur:'Endurance',mixte:'Puissance',compet:'Simulation X',swim:'Natation'};return m[t]||t;}
+function typeBadge(t){return'<span class="badge b-'+t+'">'+typeName(t)+'</span>';}
+
+function goPage(id,btn){
+  var ps=document.querySelectorAll('.pg');for(var i=0;i<ps.length;i++)ps[i].classList.remove('on');
+  var nb=document.querySelectorAll('.nav-btn');for(var i=0;i<nb.length;i++)nb[i].classList.remove('on');
+  document.getElementById('pg-'+id).classList.add('on');
+  if(btn)btn.classList.add('on');
+  if(id==='home')renderHome();
+  else if(id==='prog')renderProg();
+  else if(id==='cal')renderCal();
+  else if(id==='stats')renderStats();
+  else if(id==='set')renderSet();
+}
+
+function showToast(msg){var t=document.getElementById('toast-el');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},2200);}
+
+function renderHome(){
+  var w=getCurrentWeek();
+  document.getElementById('hdr-week').textContent='S'+w+'/18';
+  var xd=getXDate();
+  document.getElementById('x-days').textContent=xd?Math.max(0,Math.ceil((xd-new Date())/86400000))+'j':'—';
+  var now=new Date();
+  var dow=(now.getDay()+6)%7;
+  var ws=new Date(now);ws.setDate(now.getDate()-dow);ws.setHours(0,0,0,0);
+  var we=new Date(ws);we.setDate(ws.getDate()+6);we.setHours(23,59,59,999);
+  var wSess=appSessions.filter(function(s){var d=new Date(s.date+'T12:00:00');return d>=ws&&d<=we;});
+  document.getElementById('s-week').textContent=wSess.length;
+  document.getElementById('s-time').textContent=fmtMins(wSess.reduce(function(a,s){return a+(parseInt(s.duree)||0);},0));
+  document.getElementById('s-total').textContent=appSessions.length;
+  var wsw=document.getElementById('home-wsw');
+  wsw.innerHTML='<button class="wsw-btn'+(weekMode==='A'?' on':'')+'" onclick="weekMode=\'A\';renderHome()">Sem. A \u2014 Course A + Nata</button>'+
+    '<button class="wsw-btn'+(weekMode==='B'?' on':'')+'" onclick="weekMode=\'B\';renderHome()">Sem. B \u2014 Course B + Nata</button>';
+  var rp=getRunPhase(w);var sp=getSwimPhase(w);
+  var courseSeance=weekMode==='A'?rp.seances[0]:rp.seances[1];
+  document.getElementById('home-prog').innerHTML=
+    '<div class="card" style="padding:13px"><div class="lbl" style="margin:0 0 10px">Programme S'+w+' \xb7 Phase '+rp.rom+'</div>'+
+    buildPillHTML(courseSeance)+buildPillHTML(sp.seances[0])+'</div>';
+  var recent=appSessions.slice().sort(function(a,b){return new Date(b.date+'T12:00:00')-new Date(a.date+'T12:00:00');}).slice(0,5);
+  document.getElementById('home-recent').innerHTML=recent.length?recent.map(buildSessCard).join(''):
+    '<div class="empty"><div class="empty-ico">🏁</div><div class="empty-t">Aucune s\xe9ance enregistr\xe9e.<br>La voie vers l\'X commence maintenant.</div></div>';
+}
+
+function buildPillHTML(s){
+  var items=s.items.slice(0,3).map(function(i){return'<li>'+i+'</li>';}).join('');
+  return'<div class="pill '+s.type+'"><div class="pill-row"><div class="pill-ttl">'+s.title+'</div><div class="pill-day">'+s.day+'</div></div><ul class="pill-items">'+items+'</ul></div>';
+}
+
+function buildSessCard(s){
+  var pips='';
+  if(s.effort){for(var i=0;i<10;i++)pips+='<div class="pip" style="'+(i<s.effort?'background:var('+typeColor(s.type)+')':'')+'"></div>';}
+  var exoTxt='';
+  if(s.exercices&&s.exercices.length){
+    var ep=s.exercices.filter(function(e){return e.nom;}).map(function(e){return e.nom+(e.series?' \xb7 '+e.series+(e.reps?' \xd7 '+e.reps:''):'')+'' ;});
+    if(ep.length)exoTxt='<div class="sess-exo">'+ep.join(' &nbsp;\xb7&nbsp; ')+'</div>';
+  }
+  return'<div class="sess-card '+s.type+'">'+
+    '<div class="sess-top"><div style="flex:1"><div class="sess-name">'+s.title+'</div><div style="margin-top:4px">'+typeBadge(s.type)+'</div></div>'+
+    '<div class="sess-dt">'+fmtDate(s.date)+(s.heure?'<br>'+s.heure:'')+'</div></div>'+
+    '<div class="sess-meta">'+
+    (s.duree?'<div class="sess-m">&#9201; '+s.duree+' min</div>':'')+
+    (s.lieu?'<div class="sess-m">&#128205; '+s.lieu+'</div>':'')+
+    (s.meteo?'<div class="sess-m">'+s.meteo+'</div>':'')+
+    (s.fc?'<div class="sess-m">&#10084;&#65039; '+s.fc+' bpm</div>':'')+
+    (s.dist?'<div class="sess-m">'+s.dist+' m</div>':'')+
+    '</div>'+exoTxt+
+    (pips?'<div class="effort-pips">'+pips+'</div>':'')+
+    (s.notes?'<div class="sess-note">'+s.notes+'</div>':'')+
+    '</div>';
+}
+
+function pickType(t,btn){
+  currentType=t;
+  var bs=document.querySelectorAll('.type-btn');
+  for(var i=0;i<bs.length;i++){bs[i].className='type-btn'+(bs[i].querySelector('.t-ico')?'':'');}
+  btn.className='type-btn on-'+t;
+}
+
+function buildEffortBtns(){
+  var h='';for(var i=1;i<=10;i++)h+='<button class="eff-btn" onclick="pickEffort('+i+',this)">'+i+'</button>';
+  document.getElementById('eff-row').innerHTML=h;
+}
+
+function pickEffort(v,btn){
+  currentEffort=v;
+  var bs=document.querySelectorAll('.eff-btn');for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');
+  btn.classList.add('on');
+}
+
+function addExoRow(){
+  var div=document.createElement('div');div.className='exo-row';
+  div.innerHTML='<input type="text" class="inp-sm" placeholder="Exercice"/>'+
+    '<input type="text" class="inp-sm" placeholder="S\xe9ries"/>'+
+    '<input type="text" class="inp-sm" placeholder="R\xe9p/dist."/>'+
+    '<button class="exo-del" onclick="this.parentElement.remove()">\u2715</button>';
+  document.getElementById('exo-list').appendChild(div);
+}
+
+function submitSession(){
+  var title=document.getElementById('f-title').value.trim();
+  var date=document.getElementById('f-date').value;
+  if(!title||!date||!currentType){showToast('Remplis type, titre et date !');return;}
+  var rows=document.getElementById('exo-list').querySelectorAll('.exo-row');
+  var exercices=[];
+  for(var i=0;i<rows.length;i++){var inp=rows[i].querySelectorAll('input');if(inp[0].value)exercices.push({nom:inp[0].value,series:inp[1].value,reps:inp[2].value});}
+  var sess={id:Date.now(),type:currentType,title:title,date:date,
+    heure:document.getElementById('f-heure').value,
+    duree:document.getElementById('f-duree').value,
+    lieu:document.getElementById('f-lieu').value.trim(),
+    meteo:document.getElementById('f-meteo').value,
+    exercices:exercices,effort:currentEffort,
+    fc:document.getElementById('f-fc').value,
+    dist:document.getElementById('f-dist').value,
+    notes:document.getElementById('f-notes').value.trim()};
+  appSessions.unshift(sess);
+  localStorage.setItem('sprif-sess',JSON.stringify(appSessions));
+  var ids=['f-title','f-duree','f-lieu','f-fc','f-dist','f-notes'];
+  for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).value='';
+  document.getElementById('f-date').value=new Date().toISOString().split('T')[0];
+  document.getElementById('f-heure').value='';
+  document.getElementById('f-meteo').selectedIndex=0;
+  document.getElementById('exo-list').innerHTML='';
+  currentType='';currentEffort=0;
+  var tb=document.querySelectorAll('.type-btn');for(var i=0;i<tb.length;i++)tb[i].className='type-btn';
+  var eb=document.querySelectorAll('.eff-btn');for(var i=0;i<eb.length;i++)eb[i].classList.remove('on');
+  showToast('S\xe9ance enregistr\xe9e \u2713');
+  goPage('home',document.querySelectorAll('.nav-btn')[0]);
+}
+
+function switchDisc(m){
+  discMode=m;
+  var modes=['run','swim','all'];
+  for(var i=0;i<modes.length;i++){
+    var b=document.getElementById('disc-'+modes[i]);
+    b.className='disc-btn'+(m===modes[i]?' on-'+m:'');
+  }
+  renderProg();
+}
+
+function renderProg(){
+  var w=getCurrentWeek();var el=document.getElementById('prog-body');
+  if(discMode==='run')el.innerHTML=buildRoadmap(RUN_PHASES,w,'Course')+buildPhaseDetail(getRunPhase(w));
+  else if(discMode==='swim')el.innerHTML=buildRoadmap(SWIM_PHASES,w,'Natation')+buildPhaseDetail(getSwimPhase(w));
+  else el.innerHTML=buildFullPlanning(w);
+}
+
+function buildRoadmap(phases,w,label){
+  var html='<div class="lbl">'+label+' \u2014 Parcours</div><div class="roadmap">';
+  for(var i=0;i<phases.length;i++){
+    var ph=phases[i];
+    var isCur=w>=ph.weeks[0]&&w<=ph.weeks[1];
+    var isDone=w>ph.weeks[1];
+    var cls=isCur?'cur':isDone?'done':'future';
+    var tags=ph.tags.map(function(t){return'<span class="road-tag" style="color:var(--'+t.c+');border-color:rgba(79,142,247,.2)">'+t.l+'</span>';}).join('');
+    if(isCur)tags+='<span class="road-tag" style="color:var(--blue2);border-color:rgba(79,142,247,.35)">\u25cf En cours</span>';
+    html+='<div class="road-step '+cls+'"><div class="road-l"><div class="road-dot">'+ph.rom+'</div><div class="road-line"></div></div>'+
+      '<div class="road-r"><div class="road-hd"><div class="road-name">'+ph.name+'</div><div class="road-wk">S'+ph.weeks[0]+'\u2013'+ph.weeks[1]+'</div></div>'+
+      '<div class="road-desc">'+ph.desc+'</div><div class="road-tags">'+tags+'</div></div></div>';
+  }
+  return html+'</div>';
+}
+
+function buildPhaseDetail(phase){
+  var html='<div class="lbl" style="margin-top:8px">S\xe9ances d\xe9taill\xe9es \u2014 Phase '+phase.rom+'</div>';
+  for(var i=0;i<phase.seances.length;i++){
+    var s=phase.seances[i];
+    var items=s.items.map(function(it){return'<li>'+it+'</li>';}).join('');
+    html+='<div class="pill '+s.type+'" style="border-radius:var(--r2);margin-bottom:8px;padding:12px 14px">'+
+      '<div class="pill-row"><div class="pill-ttl">'+s.title+'</div><div class="pill-day">'+s.day+'</div></div>'+
+      '<ul class="pill-items">'+items+'</ul></div>';
+  }
+  return html;
+}
+
+function buildFullPlanning(w){
+  var rp=getRunPhase(w);var sp=getSwimPhase(w);
+  return'<div class="card"><div class="lbl" style="margin:0 0 10px">Cycle bi-hebdo S'+w+'</div>'+
+    '<div style="font-size:11px;color:var(--txt3);margin-bottom:12px;line-height:1.6">'+
+    'Avec 2 s\xe9ances/semaine, tu alternes sur 2 semaines :<br>'+
+    '<strong style="color:var(--txt2)">Sem. A</strong> \u2192 Course S\xe9ance A + Natation &nbsp;\xb7&nbsp; '+
+    '<strong style="color:var(--txt2)">Sem. B</strong> \u2192 Course S\xe9ance B + Natation</div>'+
+    '<div class="lbl" style="margin-bottom:8px">Semaine A</div>'+
+    buildPillHTML(rp.seances[0])+buildPillHTML(sp.seances[0])+
+    '<div class="lbl" style="margin-top:12px;margin-bottom:8px">Semaine B</div>'+
+    buildPillHTML(rp.seances[1])+buildPillHTML(sp.seances[0])+
+    '</div>';
+}
+
+function renderCal(){
+  var y=calViewDate.getFullYear(),m=calViewDate.getMonth();
+  document.getElementById('cal-ttl').textContent=calViewDate.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).replace(/^\w/,function(c){return c.toUpperCase();});
+  var grid=document.getElementById('cal-grid');
+  var hdr=['LU','MA','ME','JE','VE','SA','DI'];
+  var html='';for(var i=0;i<hdr.length;i++)html+='<div class="cal-dh">'+hdr[i]+'</div>';
+  var firstDay=new Date(y,m,1).getDay();
+  var off=firstDay===0?6:firstDay-1;
+  var dim=new Date(y,m+1,0).getDate();
+  var prev=new Date(y,m,0).getDate();
+  var today=new Date();today.setHours(0,0,0,0);
+  var smap={};
+  for(var i=0;i<appSessions.length;i++){var s=appSessions[i];if(!smap[s.date])smap[s.date]=[];smap[s.date].push(s);}
+  for(var i=0;i<off;i++)html+='<div class="cal-day other"><div class="cal-day-n">'+(prev-off+1+i)+'</div></div>';
+  for(var d=1;d<=dim;d++){
+    var ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    var ss=smap[ds]||[];
+    var dayDate=new Date(y,m,d);
+    var isToday=dayDate.getTime()===today.getTime();
+    var types=[];for(var i=0;i<ss.length;i++){if(types.indexOf(ss[i].type)<0)types.push(ss[i].type);}
+    var cls='cal-day';if(types.length===1)cls+=' '+types[0]+'-d';if(isToday)cls+=' today';
+    var dots=types.map(function(t){return'<div class="cal-dot" style="background:var(--'+t+')"></div>';}).join('');
+    html+='<div class="'+cls+'" onclick="calDayClick(\''+ds+'\')"><div class="cal-day-n">'+d+'</div>'+(dots?'<div class="cal-dots">'+dots+'</div>':'')+'</div>';
+  }
+  grid.innerHTML=html;
+  var mSess=appSessions.filter(function(s){var d=new Date(s.date+'T12:00:00');return d.getFullYear()===y&&d.getMonth()===m;}).sort(function(a,b){return new Date(b.date+'T12:00:00')-new Date(a.date+'T12:00:00');});
+  document.getElementById('cal-month-list').innerHTML=mSess.length?mSess.map(buildSessCard).join(''):'<div class="empty" style="padding:20px 0"><div class="empty-t">Aucune s\xe9ance ce mois-ci</div></div>';
+  document.getElementById('cal-detail').classList.remove('on');
+}
+
+function calDayClick(ds){
+  var ss=appSessions.filter(function(s){return s.date===ds;});
+  var det=document.getElementById('cal-detail');
+  if(!ss.length){det.classList.remove('on');return;}
+  var d=new Date(ds+'T12:00:00');
+  document.getElementById('cal-det-date').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^\w/,function(c){return c.toUpperCase();});
+  document.getElementById('cal-det-sess').innerHTML=ss.map(buildSessCard).join('');
+  det.classList.add('on');
+  det.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function calShift(dir){calViewDate.setMonth(calViewDate.getMonth()+dir);renderCal();}
+
+function renderStats(){
+  var now=new Date();var bars=[];
+  for(var i=7;i>=0;i--){
+    var ws=new Date(now);ws.setDate(now.getDate()-((now.getDay()+6)%7)-i*7);ws.setHours(0,0,0,0);
+    var we=new Date(ws);we.setDate(ws.getDate()+6);we.setHours(23,59,59,999);
+    var sess=appSessions.filter(function(s){var d=new Date(s.date+'T12:00:00');return d>=ws&&d<=we;});
+    var total=sess.reduce(function(a,s){return a+(parseInt(s.duree)||0);},0);
+    var hasSwim=sess.some(function(s){return s.type==='swim';});
+    bars.push({l:i===0?'S0':'S-'+i,v:total,swim:hasSwim});
+  }
+  var mx=1;for(var i=0;i<bars.length;i++)if(bars[i].v>mx)mx=bars[i].v;
+  document.getElementById('bar-chart').innerHTML=bars.map(function(b){
+    return'<div class="bar-col"><div class="bar'+(b.swim?' swim-bar':'')+'" style="height:'+Math.max(3,Math.round(b.v/mx*100))+'%;opacity:'+(b.v?1:.15)+'"></div><div class="bar-lbl">'+b.l+'</div></div>';
+  }).join('');
+  var cnt={sprint:0,endur:0,swim:0,compet:0,mixte:0};
+  for(var i=0;i<appSessions.length;i++){var t=appSessions[i].type;if(cnt[t]!==undefined)cnt[t]++;}
+  var colMap={sprint:'--sprint',endur:'--endur',swim:'--swim',compet:'--compet',mixte:'--mixte'};
+  var lblMap={sprint:'Sprint',endur:'Endurance',swim:'Natation',compet:'Simulation',mixte:'Puissance'};
+  var dhtml='';var keys=Object.keys(cnt);
+  for(var i=0;i<keys.length;i++){var t=keys[i];dhtml+='<div class="dist-item"><div class="dist-v" style="color:var('+colMap[t]+')">'+cnt[t]+'</div><div class="dist-l">'+lblMap[t]+'</div></div>';}
+  document.getElementById('distrib-g').innerHTML=dhtml;
+  var pr=JSON.parse(localStorage.getItem('sprif-prs')||'{}');
+  var pmap=[['100','pr-100'],['1000','pr-1000'],['50','pr-50'],['fc','pr-fc-val']];
+  for(var i=0;i<pmap.length;i++){var el=document.getElementById(pmap[i][1]);if(el&&pr[pmap[i][0]])el.value=pr[pmap[i][0]];}
+}
+
+function savePR(k,v){var p=JSON.parse(localStorage.getItem('sprif-prs')||'{}');p[k]=v;localStorage.setItem('sprif-prs',JSON.stringify(p));showToast('Record enregistr\xe9');}
+
+function renderSet(){
+  var s=localStorage.getItem('sprif-start');if(s)document.getElementById('set-start').value=s;
+  var x=localStorage.getItem('sprif-xdate');if(x)document.getElementById('set-xdate').value=x;
+  var saved=JSON.parse(localStorage.getItem('sprif-notifs')||'{}');
+  var colMap={sprint:'var(--sprint)',endur:'var(--endur)',swim:'var(--swim)',compet:'var(--compet)',mixte:'var(--mixte)'};
+  var html='';
+  for(var i=0;i<NOTIFS.length;i++){
+    var n=NOTIFS[i];
+    html+='<div class="notif-card"><div class="notif-bar" style="background:'+(colMap[n.type]||'var(--blue)')+'"></div>'+
+      '<div class="notif-body"><div class="notif-ttl">'+n.title+'</div><div class="notif-sub">'+n.sub+'</div><div class="notif-time">'+n.day+' \xb7 '+n.time+'</div></div>'+
+      '<label class="toggle"><input type="checkbox" '+(saved[n.id]?'checked':'')+' onchange="toggleNotif(\''+n.id+'\',this.checked)"/><span class="tog-sl"></span></label></div>';
+  }
+  document.getElementById('notif-list').innerHTML=html;
+}
+
+function toggleNotif(id,on){
+  var s=JSON.parse(localStorage.getItem('sprif-notifs')||'{}');s[id]=on;localStorage.setItem('sprif-notifs',JSON.stringify(s));
+  if(on&&'Notification' in window)Notification.requestPermission().then(function(p){showToast(p==='granted'?'Rappel activ\xe9 \u2713':'Autorise les notifs dans Safari');});
+  else showToast('Rappel d\xe9sactiv\xe9');
+}
+
+function exportData(){
+  var data={sessions:appSessions,prs:JSON.parse(localStorage.getItem('sprif-prs')||'{}'),start:localStorage.getItem('sprif-start'),xdate:localStorage.getItem('sprif-xdate')};
+  var a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(data,null,2));a.download='sprintifer-export.json';a.click();
+}
+
+function init(){
+  document.getElementById('f-date').value=new Date().toISOString().split('T')[0];
+  buildEffortBtns();addExoRow();renderHome();
+}
+init();
+</script>
+</body>
+</html>
